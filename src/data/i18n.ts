@@ -28,7 +28,7 @@ export const UI_COPY: Record<
     nightLabel: 'Night Studio',
     langSwitch: 'عربي',
     orbitHint:
-      'Scroll to tour 4 studio zones · Drag to orbit · Click terrace doors for Day / Night',
+      'Scroll to tour 4 studio zones · Drag to orbit · Click balcony doors for Day / Night',
     heroBadge: 'Available for Recording · 24h Turnaround',
     heroHeadline: 'A Voice That Lingers in Memory — For a Greater Impact.',
     heroSubline:
@@ -43,7 +43,7 @@ export const UI_COPY: Record<
       projects: 'Clients & Services',
       reviews: 'Khamsat & Soundeals Reviews',
       about: 'Artist Bio & Neumann Gear',
-      contact: 'Skyline Terrace · Book',
+      contact: 'Skyline Balcony · Book',
     },
     nav: {
       reels: 'Voice Reels',
@@ -60,7 +60,7 @@ export const UI_COPY: Record<
     nightLabel: 'استوديو الليل',
     langSwitch: 'EN',
     orbitHint:
-      'مرّر للتجول بين 4 مناطق · اسحب للتدوير · اضغط على باب التراس للنهار والليل',
+      'مرّر للتجول بين 4 مناطق · اسحب للتدوير · اضغط على باب الشرفة للنهار والليل',
     heroBadge: 'متاح للتسجيل الفوري · تسليم خلال 24 ساعة',
     heroHeadline: 'صوت احترافي.. لرسالة أعمق وبصمة تدوم.',
     heroSubline:
@@ -75,7 +75,7 @@ export const UI_COPY: Record<
       projects: 'العملاء والخدمات',
       reviews: 'تقييمات خمسات وسونديلز',
       about: 'عن أحمد وتجهيزات الاستوديو',
-      contact: 'تراس الإطلالة · احجز الآن',
+      contact: 'شرفة الاستوديو · احجز الآن',
     },
     nav: {
       reels: 'العينات الصوتية',

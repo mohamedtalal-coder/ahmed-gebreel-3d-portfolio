@@ -168,11 +168,11 @@ export function StudioRoom() {
   const doorTooltip =
     lang === 'ar'
       ? theme === 'day'
-        ? '🌙 اضغط على باب التراس لاستوديو الليل'
-        : '☀️ اضغط على باب التراس لاستوديو النهار'
+        ? '🌙 اضغط على باب الشرفة لاستوديو الليل'
+        : '☀️ اضغط على باب الشرفة لاستوديو النهار'
       : theme === 'day'
-        ? '🌙 Click terrace doors for Night Studio'
-        : '☀️ Click terrace doors for Day Studio';
+        ? '🌙 Click balcony doors for Night Studio'
+        : '☀️ Click balcony doors for Day Studio';
 
   const leftSlats = Array.from({ length: 7 }, (_, i) => -1.32 + i * 0.085);
   const rightSlats = Array.from({ length: 7 }, (_, i) => 0.82 + i * 0.085);

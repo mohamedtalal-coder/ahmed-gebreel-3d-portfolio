@@ -192,8 +192,8 @@ export function OutdoorTerrace() {
 
   const terraceLabel =
     lang === 'ar'
-      ? '🌆 تراس الاستوديو · احجز جلسة'
-      : '🌆 Skyline Terrace · Book a Session';
+      ? '🌆 شرفة الاستوديو · احجز جلسة'
+      : '🌆 Skyline Balcony · Book a Session';
 
   return (
     <group name="outdoor-terrace-and-skyline">
