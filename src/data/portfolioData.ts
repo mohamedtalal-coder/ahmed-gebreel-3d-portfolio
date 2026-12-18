@@ -210,54 +210,41 @@ export const VOICE_SERVICES: VoiceService[] = [
   {
     id: 'srv-commercials',
     title: {
-      en: 'Commercials & Motion Graphics',
-      ar: 'إعلانات تلفزيونية وموشن جرافيك',
+      en: 'Commercial & Motion Graphics VO',
+      ar: 'إعلان صوتي وموشن جرافيك',
     },
     desc: {
-      en: 'Energetic, persuasive marketing rhythm with broadcast mastering & multiple tone takes.',
-      ar: 'نبرة حيوية وإيقاع تسويقي مؤثر مع ماسترنج احترافي وعدة خيارات للأداء.',
+      en: 'Energetic, persuasive marketing rhythm with clean studio mastering & multiple tone takes.',
+      ar: 'نبرة حيوية وإيقاع تسويقي مؤثر مع هندسة صوتية نظيفة وعدة خيارات للأداء.',
     },
-    turnaround: { en: '12 – 24 Hours', ar: '12 – 24 ساعة' },
-    startingRate: { en: 'From $120', ar: 'تبدأ من $120' },
-  },
-  {
-    id: 'srv-dubbing',
-    title: {
-      en: 'Documentary & Narrative Dubbing',
-      ar: 'الأفلام الوثائقية والدوبلاج السردي',
-    },
-    desc: {
-      en: 'Rich, calm storytelling in pristine classical diction synced cleanly to picture.',
-      ar: 'سرد معرفي مشوق بلغة فصحى نقية وأسلوب وثائقي متزامن مع الصورة.',
-    },
-    turnaround: { en: '24 – 48 Hours', ar: '24 – 48 ساعة' },
-    startingRate: { en: 'From $140', ar: 'تبدأ من $140' },
+    turnaround: { en: 'Within 48 Hours', ar: 'خلال يومين (48 ساعة)' },
+    startingRate: { en: '$20 / 30 sec', ar: '$20 لكل 30 ثانية' },
   },
   {
     id: 'srv-ivr',
     title: {
       en: 'Interactive Voice Response (IVR)',
-      ar: 'الرد الآلي الهاتفي للشركات (IVR)',
+      ar: 'الرد الآلي الهاتفي (IVR)',
     },
     desc: {
-      en: 'Courteous, authoritative call-tree prompts sliced and formatted for telephony.',
-      ar: 'رسائل هاتفية وقورة مقسمة وجاهزة مباشرة لأنظمة السنترال وخدمة العملاء.',
+      en: 'Courteous, authoritative telephone prompts sliced and formatted for company call systems.',
+      ar: 'رسائل رد آلي وقورة وواضحة جاهزة مباشرة لأنظمة السنترال وخدمة العملاء.',
     },
-    turnaround: { en: '24 Hours', ar: 'خلال 24 ساعة' },
-    startingRate: { en: 'From $80', ar: 'تبدأ من $80' },
+    turnaround: { en: 'Within 48 Hours', ar: 'خلال يومين (48 ساعة)' },
+    startingRate: { en: '$20 / 30 words', ar: '$20 لكل 30 كلمة' },
   },
   {
-    id: 'srv-audiobooks',
+    id: 'srv-doc-audiobooks',
     title: {
-      en: 'Audiobooks & Literary Drama',
-      ar: 'الكتب الصوتية والروايات الأدبية',
+      en: 'Documentary Narration & Audiobooks',
+      ar: 'تعليق صوتي وثائقي وكتب صوتية',
     },
     desc: {
-      en: 'ACX/Audible-compliant narration with character nuance across full chapters.',
-      ar: 'تسجيل كتب صوتية بمعايير ACX/Audible العالمية مع تلوين شخصيات متقن.',
+      en: 'Rich narrative storytelling in pristine classical Arabic for documentaries and full audiobooks.',
+      ar: 'سرد وثائقي وكتب صوتية بلغة فصحى نقية وأداء متقن يحافظ على تفاعل المستمع.',
     },
-    turnaround: { en: 'Per Schedule', ar: 'حسب جدول الكتاب' },
-    startingRate: { en: 'From $150 / PFH', ar: 'من $150 / ساعة منجزة' },
+    turnaround: { en: 'Per Project Scope', ar: 'حسب حجم المشروع' },
+    startingRate: { en: 'Custom Agreement', ar: 'يتم الاتفاق عليها' },
   },
 ];
 
@@ -267,7 +254,7 @@ export const PLATFORM_RATINGS = [
     icon: '/assets/images/Khamsat.png',
     score: '5.0 ★',
     count: { en: '80+ Completed Orders', ar: '+80 خدمة مكتملة' },
-    url: 'https://khamsat.com/user/ahmad_gebreel',
+    url: 'https://khamsat.com/user/ahmad_gebreel/reviews',
   },
   {
     platform: 'Soundeals',
@@ -354,7 +341,7 @@ export const ABOUT_DATA = {
   stats: [
     { value: '+150', label: { en: 'Completed Projects', ar: 'مشروع منجز' } },
     { value: '4.9/5', label: { en: 'Client Rating', ar: 'تقييم العملاء' } },
-    { value: '24h', label: { en: 'Draft Turnaround', ar: 'سرعة التسليم' } },
+    { value: '48h', label: { en: '2-Day Delivery', ar: 'تسليم خلال يومين' } },
   ],
   voiceStyles: [
     { en: 'Classical & White Arabic', ar: 'الفصحى الرصينة والبيضاء' },
@@ -366,24 +353,24 @@ export const ABOUT_DATA = {
   ],
   gear: [
     {
-      name: 'Neumann TLM 103 / RØDE NT1-A',
-      category: { en: 'Microphones', ar: 'الميكروفونات' },
+      name: 'Fantech Leviosa Professional Condenser Mic',
+      category: { en: 'Microphone', ar: 'المايك' },
     },
     {
-      name: 'Apollo Solo & Focusrite Scarlett',
-      category: { en: 'Audio Interface', ar: 'كرت الصوت' },
+      name: 'Sennheiser HD 400S',
+      category: { en: 'Headphones', ar: 'السماعة' },
     },
     {
-      name: 'Universal Audio DSP & SSL 4000 E',
-      category: { en: 'Preamps & DSP', ar: 'المعالجة الصوتية' },
+      name: 'Adobe Audition & Audacity',
+      category: { en: 'Audio Engineering', ar: 'الهندسة الصوتية' },
     },
     {
-      name: 'Vicoustic Pro Sound Booth',
-      category: { en: 'Acoustic Isolation', ar: 'العزل الصوتي' },
+      name: '.MP3 — 48000Hz, 192Kbps, 32-bit',
+      category: { en: 'Delivery (MP3)', ar: 'التسليم (MP3)' },
     },
     {
-      name: '24-bit / 96kHz WAV & Mastered MP3',
-      category: { en: 'Broadcast Delivery', ar: 'جودة التسليم' },
+      name: '.WAV — 32-bit Floating Point (IEEE)',
+      category: { en: 'Delivery (WAV)', ar: 'التسليم (WAV)' },
     },
   ] as StudioGearItem[],
 };
@@ -403,7 +390,7 @@ export const CONTACT_INFO = {
     },
     {
       name: 'Khamsat',
-      url: 'https://khamsat.com/user/ahmad_gebreel',
+      url: 'https://khamsat.com/user/ahmad_gebreel/reviews',
       iconSrc: '/assets/images/Khamsat.png',
     },
     {
@@ -459,7 +446,7 @@ export const DRAWER_COPY: Record<
     close: 'Close',
     resetView: 'Full Loft View',
     reelsSubtitle:
-      'Watch real YouTube voiceover releases or trigger live 3D studio preview mode.',
+      'Watch real voiceover recordings directly inside the studio player.',
     watchVideo: 'Watch Recording',
     play: 'Preview',
     pause: 'Pause',
@@ -474,7 +461,7 @@ export const DRAWER_COPY: Record<
       'Verified 5-star client screenshots from Khamsat (80+ orders) & Soundeals.',
     zoomScreenshot: 'View Verified Screenshot',
     aboutSubtitle:
-      '4+ years of broadcast voiceover · Neumann & Universal Audio isolated booth.',
+      '4+ years of broadcast voiceover · Treated studio with clean 32-bit delivery.',
     voiceProfileTitle: 'Vocal Range & Deliverables',
     studioGearTitle: 'Studio Signal Chain',
     contactSubtitle:
@@ -499,7 +486,7 @@ export const DRAWER_COPY: Record<
     close: 'إغلاق',
     resetView: 'عرض الاستوديو كاملاً',
     reelsSubtitle:
-      'شاهد التسجيلات الحقيقية بالفيديو أو شغّل المعاينة التفاعلية داخل الاستوديو.',
+      'شاهد واستمع للعينات الصوتية المسجلة مباشرة داخل الاستوديو.',
     watchVideo: 'مشاهدة التسجيل',
     play: 'معاينة',
     pause: 'إيقاف',
@@ -514,7 +501,7 @@ export const DRAWER_COPY: Record<
       'شهادات ولقطات شاشة موثقة من خمسات (+80 خدمة بتقييم 5.0★) وسونديلز.',
     zoomScreenshot: 'تكبير لقطة التقييم الموثقة',
     aboutSubtitle:
-      'خبرة +4 سنوات في البث الاحترافي · استوديو معزول بتجهيزات Neumann و Apollo.',
+      'خبرة +4 سنوات في التعليق الصوتي · تسليم نقي بجودة 32-bit.',
     voiceProfileTitle: 'أنماط الأداء الصوتي',
     studioGearTitle: 'تجهيزات الاستوديو الاحترافي',
     contactSubtitle:

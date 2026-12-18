@@ -33,7 +33,7 @@ interface StudioState {
 
 export const useStudioStore = create<StudioState>((set) => ({
   theme: 'day',
-  lang: 'en',
+  lang: 'ar',
   activeSection: null,
   lampOverride: null,
   ambientSoundOn: true,

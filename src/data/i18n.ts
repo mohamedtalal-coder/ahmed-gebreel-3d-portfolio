@@ -29,7 +29,7 @@ export const UI_COPY: Record<
     langSwitch: 'عربي',
     orbitHint:
       'Scroll to tour 4 studio zones · Drag to orbit · Click balcony doors for Day / Night',
-    heroBadge: 'Available for Recording · 24h Turnaround',
+    heroBadge: 'Available for Recording · 48h Turnaround',
     heroHeadline: 'A Voice That Lingers in Memory — For a Greater Impact.',
     heroSubline:
       '150+ broadcast deliveries across Commercials, Documentaries, Audiobooks & IVR · Cairo, Egypt (Global Remote Studio).',
@@ -42,7 +42,7 @@ export const UI_COPY: Record<
       reels: 'Glass Vocal Booth',
       projects: 'Clients & Services',
       reviews: 'Khamsat & Soundeals Reviews',
-      about: 'Artist Bio & Neumann Gear',
+      about: 'Artist Bio & Studio Gear',
       contact: 'Skyline Balcony · Book',
     },
     nav: {
@@ -61,7 +61,7 @@ export const UI_COPY: Record<
     langSwitch: 'EN',
     orbitHint:
       'مرّر للتجول بين 4 مناطق · اسحب للتدوير · اضغط على باب الشرفة للنهار والليل',
-    heroBadge: 'متاح للتسجيل الفوري · تسليم خلال 24 ساعة',
+    heroBadge: 'متاح للتسجيل · تسليم خلال يومين',
     heroHeadline: 'صوت احترافي.. لرسالة أعمق وبصمة تدوم.',
     heroSubline:
       'أكثر من 150 مشروعاً صوتياً للإعلانات والوثائقيات والكتب الصوتية والرد الآلي من استوديو احترافي معزول.',
