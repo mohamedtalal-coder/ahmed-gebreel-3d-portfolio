@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Radio, X } from 'lucide-react';
+import { ExternalLink, Radio, X } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
 
 export function MediaModals() {
@@ -40,20 +40,31 @@ export function MediaModals() {
                   {youtubeModal.title}
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={closeYoutubeModal}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/10 text-slate-200 transition-colors hover:bg-white/20 hover:text-white"
-                aria-label="Close video"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={`https://youtu.be/${youtubeModal.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-xl bg-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 transition-colors hover:bg-white/20"
+                >
+                  <span>YouTube</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+                <button
+                  type="button"
+                  onClick={closeYoutubeModal}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/10 text-slate-200 transition-colors hover:bg-white/20 hover:text-white"
+                  aria-label="Close video"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div className="aspect-video w-full bg-black">
               <iframe
                 className="h-full w-full border-0"
-                src={`https://www.youtube.com/embed/${youtubeModal.youtubeId}?autoplay=1&rel=0`}
+                src={`https://www.youtube-nocookie.com/embed/${youtubeModal.youtubeId}?autoplay=1&rel=0`}
                 title={youtubeModal.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

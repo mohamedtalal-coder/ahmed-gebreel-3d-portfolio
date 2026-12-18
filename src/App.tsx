@@ -60,10 +60,8 @@ export function App() {
       });
     };
 
-    // Try immediately on load (succeeds if browser allows autoplay for this origin)
-    attemptUnlock();
-
-    // Otherwise keep listening until AudioContext is genuinely running
+    // IMPORTANT for Brave & Safari strict autoplay: do NOT create AudioContext on page mount
+    // before a real user gesture—wait cleanly for the first click, tap, or keypress anywhere.
     events.forEach((evt) =>
       window.addEventListener(evt, attemptUnlock, { capture: true, passive: true })
     );
