@@ -32,30 +32,30 @@ export function HeroIntroCard() {
 
   return (
     <section
-      className={`pointer-events-auto fixed bottom-16 start-4 z-20 max-w-sm rounded-3xl border p-4 shadow-xl backdrop-blur-xl transition-all duration-500 sm:bottom-16 sm:start-6 sm:p-5 ${
+      className={`pointer-events-auto fixed inset-x-3 bottom-3 z-20 rounded-2xl border p-3.5 shadow-xl backdrop-blur-xl transition-all duration-500 sm:inset-x-auto sm:bottom-16 sm:start-6 sm:max-w-sm sm:rounded-3xl sm:p-5 ${
         isDay
-          ? 'border-white/80 bg-white/82 text-slate-900 shadow-slate-900/10'
-          : 'border-white/15 bg-slate-950/80 text-slate-100 shadow-black/60'
+          ? 'border-white/80 bg-white/85 text-slate-900 shadow-slate-900/10'
+          : 'border-white/15 bg-slate-950/82 text-slate-100 shadow-black/60'
       }`}
     >
-      <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-500">
+      <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-500 sm:text-[11px]">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
         <span>{t.heroBadge}</span>
       </div>
 
-      <h1 className="mt-2 text-base font-extrabold leading-snug tracking-tight sm:text-lg">
+      <h1 className="mt-1.5 text-sm font-extrabold leading-snug tracking-tight sm:mt-2 sm:text-lg">
         {t.heroHeadline}
       </h1>
 
       <p
-        className={`mt-1 text-xs leading-relaxed ${
+        className={`mt-1 hidden text-xs leading-relaxed sm:block ${
           isDay ? 'text-slate-600' : 'text-slate-400'
         }`}
       >
         {t.heroSubline}
       </p>
 
-      <div className="mt-3.5 flex flex-wrap items-center gap-2">
+      <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:mt-3.5">
         <button
           type="button"
           onClick={handleWatchRealDemo}

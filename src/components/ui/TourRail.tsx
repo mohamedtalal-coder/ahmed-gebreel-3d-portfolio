@@ -1,17 +1,14 @@
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { TOUR_STOPS } from '../scene/CameraRig';
 import { UI_COPY } from '../../data/i18n';
 import { useStudioStore } from '../../store/useStudioStore';
 
 export function TourRail() {
-  const { theme, lang, activeSection, activeTrackId, setActiveSection } =
-    useStudioStore();
+  const { theme, lang, activeSection, setActiveSection } = useStudioStore();
   const isDay = theme === 'day';
   const t = UI_COPY[lang];
 
   const currentIdx = TOUR_STOPS.indexOf(activeSection);
-  const currentLabel =
-    activeSection === null ? t.tourOverview : t.tourZones[activeSection];
 
   const stepBy = (delta: number) => {
     const nextIdx = Math.max(
@@ -89,54 +86,6 @@ export function TourRail() {
           </button>
         </div>
       </nav>
-
-      {/* Mobile Touch Prev / Next Zone Bar (hidden when MiniAudioPlayer is active) */}
-      {!activeTrackId && (
-        <nav
-          aria-label="Mobile Studio Tour Controls"
-          className="pointer-events-none fixed inset-x-0 bottom-3.5 z-20 flex justify-center px-4 md:hidden"
-        >
-          <div
-            className={`pointer-events-auto flex items-center gap-2 rounded-full border px-2.5 py-1.5 shadow-lg backdrop-blur-md transition-colors duration-500 ${
-              isDay
-                ? 'border-white/80 bg-white/85 text-slate-900'
-                : 'border-white/15 bg-slate-950/82 text-slate-100'
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => stepBy(-1)}
-              disabled={currentIdx <= 0}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-500/15 text-amber-500 disabled:opacity-30"
-              aria-label="Previous zone"
-            >
-              {lang === 'ar' ? (
-                <ChevronRight className="h-4 w-4" />
-              ) : (
-                <ChevronLeft className="h-4 w-4" />
-              )}
-            </button>
-
-            <span className="max-w-[190px] truncate px-1 text-[11px] font-bold">
-              {`0${currentIdx + 1}/0${TOUR_STOPS.length} · ${currentLabel}`}
-            </span>
-
-            <button
-              type="button"
-              onClick={() => stepBy(1)}
-              disabled={currentIdx >= TOUR_STOPS.length - 1}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-500/15 text-amber-500 disabled:opacity-30"
-              aria-label="Next zone"
-            >
-              {lang === 'ar' ? (
-                <ChevronLeft className="h-4 w-4" />
-              ) : (
-                <ChevronRight className="h-4 w-4" />
-              )}
-            </button>
-          </div>
-        </nav>
-      )}
     </>
   );
 }

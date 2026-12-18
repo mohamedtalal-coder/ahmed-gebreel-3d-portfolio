@@ -3,9 +3,9 @@ import { useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import gsap from 'gsap';
-import { useStudioStore, type SectionId } from '../../store/useStudioStore';
-import { useViewportProfile } from '../../hooks/useViewportProfile';
 import * as THREE from 'three';
+import { useViewportProfile } from '../../hooks/useViewportProfile';
+import { useStudioStore, type SectionId } from '../../store/useStudioStore';
 
 export const TOUR_STOPS: Array<SectionId | null> = [
   null,
@@ -26,9 +26,11 @@ const OVERVIEW_PRESET: CameraPreset = {
   target: [-0.1, 0.25, -0.05],
 };
 
+// Pulled back & target lowered slightly so the full 4-zone loft sits cleanly
+// in the open upper-middle viewport on narrow portrait phones!
 const OVERVIEW_PRESET_PORTRAIT: CameraPreset = {
-  position: [10.2, 6.6, 10.4],
-  target: [-0.1, 0.2, -0.05],
+  position: [13.2, 9.4, 13.6],
+  target: [-0.15, -0.75, -0.1],
 };
 
 function getPreset(
@@ -38,34 +40,46 @@ function getPreset(
 ): CameraPreset {
   if (!section) return isPortrait ? OVERVIEW_PRESET_PORTRAIT : OVERVIEW_PRESET;
 
+  // On portrait phones, the drawer is a bottom half-sheet, so center X and lower target.y
+  // to frame the focused 3D zone clearly in the open TOP half of the phone screen!
+  if (isPortrait) {
+    switch (section) {
+      case 'reels':
+        return { position: [5.4, 1.85, 2.55], target: [2.95, -0.35, -1.35] };
+      case 'projects':
+        return { position: [1.9, 1.9, 2.75], target: [0.05, -0.55, -1.55] };
+      case 'reviews':
+        return { position: [2.85, 1.9, 2.7], target: [-1.55, 0.05, 1.55] };
+      case 'about':
+        return { position: [3.6, 2.75, 3.65], target: [1.75, 0.55, -1.35] };
+      case 'contact':
+        return { position: [-2.1, 3.1, 6.2], target: [-3.35, -0.25, -0.3] };
+    }
+  }
+
   const isRtl = lang === 'ar';
 
   switch (section) {
-    // Zone 1: Glass-Walled Isolation Vocal Booth (unobstructed view through doorway onto gold mic)
     case 'reels':
       return isRtl
         ? { position: [4.55, 1.12, 1.55], target: [2.5, 0.32, -1.35] }
         : { position: [4.85, 1.12, 1.45], target: [3.28, 0.32, -1.35] };
 
-    // Zone 2: Mixing & Mastering Control Desk (world ~[0.04, 0.05, -1.62])
     case 'projects':
       return isRtl
         ? { position: [1.15, 1.05, 1.45], target: [-0.35, 0.06, -1.62] }
         : { position: [1.55, 1.05, 1.45], target: [0.35, 0.06, -1.62] };
 
-    // Zone 3: Client Listening Lounge & Gold Vinyl Reviews Wall (world ~[-1.79, 0.64, 1.58])
     case 'reviews':
       return isRtl
         ? { position: [1.95, 1.25, 2.35], target: [-1.45, 0.55, 2.05] }
         : { position: [2.1, 1.25, 2.85], target: [-1.15, 0.55, 1.45] };
 
-    // Zone 4: ON AIR Broadcast Header & Walnut Acoustic Engineering
     case 'about':
       return isRtl
         ? { position: [2.5, 2.05, 2.65], target: [1.1, 1.18, -1.45] }
         : { position: [2.85, 2.05, 2.65], target: [1.95, 1.18, -1.45] };
 
-    // Zone 5: Outdoor Rooftop Terrace, Bistro String Lights & Distant City Skyline
     case 'contact':
       return isRtl
         ? { position: [-2.35, 2.3, 4.6], target: [-3.85, 0.65, -0.35] }
@@ -79,14 +93,14 @@ export function CameraRig() {
   const activeSection = useStudioStore((s) => s.activeSection);
   const setActiveSection = useStudioStore((s) => s.setActiveSection);
   const lang = useStudioStore((s) => s.lang);
-  const { isPortrait } = useViewportProfile();
+  const { isPortrait, isMobile } = useViewportProfile();
   const activeTweensRef = useRef<gsap.core.Tween[]>([]);
   const wheelCooldownRef = useRef(0);
 
-  // Dynamically adapt FOV between portrait phone screens and landscape desktops
+  // Dynamically adapt FOV between portrait phones and landscape desktops
   useEffect(() => {
     if (camera instanceof THREE.PerspectiveCamera) {
-      camera.fov = isPortrait ? 48 : 36;
+      camera.fov = isPortrait ? 52 : 36;
       camera.updateProjectionMatrix();
     }
   }, [camera, isPortrait]);
@@ -96,7 +110,6 @@ export function CameraRig() {
     activeTweensRef.current = [];
   };
 
-  // Smooth GSAP camera glide whenever activeSection changes (via scroll, click, rail, or navbar)
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
@@ -108,7 +121,7 @@ export function CameraRig() {
       x: preset.position[0],
       y: preset.position[1],
       z: preset.position[2],
-      duration: 1.2,
+      duration: 1.15,
       ease: 'power3.inOut',
       onUpdate: () => controls.update(),
     });
@@ -117,7 +130,7 @@ export function CameraRig() {
       x: preset.target[0],
       y: preset.target[1],
       z: preset.target[2],
-      duration: 1.2,
+      duration: 1.15,
       ease: 'power3.inOut',
       onUpdate: () => controls.update(),
     });
@@ -129,7 +142,7 @@ export function CameraRig() {
     };
   }, [activeSection, lang, isPortrait, camera]);
 
-  // Scroll-driven Zone-to-Zone Studio Tour on the 3D Canvas
+  // Desktop scroll-driven tour
   useEffect(() => {
     const dom = gl.domElement;
 
@@ -159,12 +172,14 @@ export function CameraRig() {
     <OrbitControls
       ref={controlsRef}
       makeDefault
-      enableZoom={false}
+      enableZoom={isMobile}
       enableDamping
       dampingFactor={0.06}
-      target={OVERVIEW_PRESET.target}
-      minDistance={2.2}
-      maxDistance={16}
+      target={
+        isPortrait ? OVERVIEW_PRESET_PORTRAIT.target : OVERVIEW_PRESET.target
+      }
+      minDistance={3.0}
+      maxDistance={22}
       minPolarAngle={Math.PI / 6}
       maxPolarAngle={Math.PI / 2.12}
       minAzimuthAngle={-Math.PI / 7}

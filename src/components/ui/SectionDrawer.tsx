@@ -108,10 +108,10 @@ export function SectionDrawer() {
   return (
     <aside
       aria-label={navTitle}
-      className={`fixed bottom-20 end-4 top-24 z-20 flex w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-3xl border shadow-2xl backdrop-blur-xl transition-all duration-300 sm:end-6 sm:top-24 ${
+      className={`fixed inset-x-2.5 bottom-2.5 top-auto z-20 flex h-[46vh] max-h-[430px] flex-col overflow-hidden rounded-3xl border shadow-2xl backdrop-blur-xl transition-all duration-300 md:inset-x-auto md:bottom-20 md:end-6 md:top-24 md:h-auto md:max-h-none md:w-full md:max-w-md ${
         isDay
-          ? 'border-white/80 bg-white/88 text-slate-900 shadow-slate-900/10'
-          : 'border-white/15 bg-slate-950/84 text-slate-100 shadow-black/60'
+          ? 'border-white/80 bg-white/90 text-slate-900 shadow-slate-900/10'
+          : 'border-white/15 bg-slate-950/88 text-slate-100 shadow-black/60'
       }`}
     >
       {/* Header */}

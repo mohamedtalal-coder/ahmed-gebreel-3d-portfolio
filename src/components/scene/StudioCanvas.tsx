@@ -14,15 +14,15 @@ export function StudioCanvas() {
       <CanvasErrorBoundary>
         <Canvas
           shadows
-          dpr={isMobile ? [1, 1.5] : [1, 2]}
+          dpr={[1, 2]}
           camera={{
-            position: isPortrait ? [10.2, 6.6, 10.4] : [8.8, 5.7, 8.9],
-            fov: isPortrait ? 48 : 36,
+            position: isPortrait ? [13.2, 9.4, 13.6] : [8.8, 5.7, 8.9],
+            fov: isPortrait ? 52 : 36,
             near: 0.1,
-            far: 180,
+            far: 200,
           }}
           gl={{
-            antialias: !isMobile,
+            antialias: true,
             powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.06,

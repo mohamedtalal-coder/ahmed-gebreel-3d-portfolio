@@ -38,9 +38,9 @@ export function Navbar() {
   const isDay = theme === 'day';
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-20 p-4 sm:p-6">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-20 p-2.5 sm:p-5">
       <div
-        className={`pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 shadow-lg backdrop-blur-md transition-colors duration-500 ${
+        className={`pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border px-3 py-2 shadow-lg backdrop-blur-md transition-colors duration-500 sm:gap-3 sm:px-4 sm:py-2.5 ${
           isDay
             ? 'border-white/70 bg-white/75 text-slate-900 shadow-slate-900/5'
             : 'border-white/10 bg-slate-950/70 text-slate-100 shadow-black/40'
@@ -157,9 +157,9 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Compact Mobile Section Bar */}
+      {/* Compact Mobile Section Bar (all 5 tabs fit cleanly without scrollbar) */}
       <nav
-        className={`pointer-events-auto mx-auto mt-2 flex max-w-6xl items-center justify-center gap-1 overflow-x-auto rounded-2xl border px-2 py-1.5 shadow-md backdrop-blur-md md:hidden ${
+        className={`pointer-events-auto mx-auto mt-1.5 flex max-w-6xl items-center justify-between gap-0.5 overflow-x-auto rounded-xl border px-1.5 py-1 shadow-md backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden ${
           isDay
             ? 'border-white/70 bg-white/75 text-slate-800'
             : 'border-white/10 bg-slate-950/70 text-slate-200'
@@ -172,7 +172,7 @@ export function Navbar() {
               key={id}
               type="button"
               onClick={() => setActiveSection(isActive ? null : id)}
-              className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all ${
+              className={`shrink-0 rounded-lg px-2 py-1 text-[10px] font-bold transition-all ${
                 isActive
                   ? isDay
                     ? 'bg-slate-900 text-white'
