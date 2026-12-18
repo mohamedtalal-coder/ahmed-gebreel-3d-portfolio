@@ -29,27 +29,53 @@ export function App() {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
 
-  // Unlock natural ambient soundscape cleanly on the first user gesture
+  // Start natural ambient soundscape automatically if permitted, or reliably unlock
+  // on the very first valid user gesture (click / pointerup / touchend / keydown)
+  // in capture phase so stopPropagation() on 3D meshes or buttons never blocks it.
   useEffect(() => {
-    const unlock = () => {
-      if (audioUnlockedRef.current) return;
-      audioUnlockedRef.current = true;
-      if (useStudioStore.getState().ambientSoundOn) {
-        ambientSoundscape.setTheme(useStudioStore.getState().theme);
-        ambientSoundscape.setEnabled(true);
-      }
+    const events: Array<keyof WindowEventMap> = [
+      'click',
+      'pointerup',
+      'touchend',
+      'keydown',
+    ];
+
+    const detach = () => {
+      events.forEach((evt) =>
+        window.removeEventListener(evt, attemptUnlock, true)
+      );
     };
-    window.addEventListener('pointerdown', unlock, { once: true });
-    window.addEventListener('keydown', unlock, { once: true });
-    return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
+
+    const attemptUnlock = () => {
+      const state = useStudioStore.getState();
+      if (!state.ambientSoundOn) return;
+
+      ambientSoundscape.setTheme(state.theme);
+      ambientSoundscape.setEnabled(true);
+      void ambientSoundscape.tryStart().then((running) => {
+        if (running) {
+          audioUnlockedRef.current = true;
+          detach();
+        }
+      });
     };
+
+    // Try immediately on load (succeeds if browser allows autoplay for this origin)
+    attemptUnlock();
+
+    // Otherwise keep listening until AudioContext is genuinely running
+    events.forEach((evt) =>
+      window.addEventListener(evt, attemptUnlock, { capture: true, passive: true })
+    );
+
+    return detach;
   }, []);
 
   // Sync manual mute/unmute toggle
   useEffect(() => {
-    if (!audioUnlockedRef.current && ambientSoundOn) return;
+    if (!audioUnlockedRef.current && ambientSoundOn && !ambientSoundscape.isRunning()) {
+      return;
+    }
     ambientSoundscape.setEnabled(ambientSoundOn);
   }, [ambientSoundOn]);
 

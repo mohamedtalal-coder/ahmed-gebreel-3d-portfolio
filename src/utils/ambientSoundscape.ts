@@ -260,12 +260,42 @@ class AmbientSoundscapeEngine {
     );
   }
 
+  public isRunning(): boolean {
+    return this.ctx?.state === 'running';
+  }
+
+  /**
+   * Attempts to initialize and resume Web Audio. Returns true once AudioContext
+   * is actively running (so gesture listeners know it's safe to detach).
+   */
+  public async tryStart(): Promise<boolean> {
+    if (!this.enabled) return false;
+    if (!this.ensureGraph() || !this.ctx) return false;
+
+    if (this.ctx.state === 'suspended') {
+      try {
+        await this.ctx.resume();
+      } catch {
+        return false;
+      }
+    }
+
+    if (this.ctx.state === 'running') {
+      this.applyMasterLevel();
+      return true;
+    }
+
+    return false;
+  }
+
   public setEnabled(enabled: boolean) {
     this.enabled = enabled;
     if (enabled) {
       if (!this.ensureGraph() || !this.ctx) return;
       if (this.ctx.state === 'suspended') {
-        void this.ctx.resume();
+        void this.ctx.resume().then(() => {
+          this.applyMasterLevel();
+        });
       }
     }
     this.applyMasterLevel();
