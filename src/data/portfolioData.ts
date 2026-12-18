@@ -469,7 +469,7 @@ export const DRAWER_COPY: Record<
     clientsTitle: 'Notable Clients & Partners',
     servicesTitle: 'Voiceover Services & Rates',
     freeSampleNote:
-      '✓ Free custom demo sample on a snippet of your script before hiring!',
+      'Free custom demo sample on a snippet of your script before hiring!',
     reviewsSubtitle:
       'Verified 5-star client screenshots from Khamsat (80+ orders) & Soundeals.',
     zoomScreenshot: 'View Verified Screenshot',
@@ -509,7 +509,7 @@ export const DRAWER_COPY: Record<
     clientsTitle: 'أبرز العملاء وشركاء النجاح',
     servicesTitle: 'الخدمات الصوتية والأسعار',
     freeSampleNote:
-      '✓ تجربة أداء مجانية لمقطع من نصك قبل التعاقد لضمان النبرة المثالية!',
+      'تجربة أداء مجانية لمقطع من نصك قبل التعاقد لضمان النبرة المثالية!',
     reviewsSubtitle:
       'شهادات ولقطات شاشة موثقة من خمسات (+80 خدمة بتقييم 5.0★) وسونديلز.',
     zoomScreenshot: 'تكبير لقطة التقييم الموثقة',

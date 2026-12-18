@@ -1,11 +1,13 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, RoundedBox } from '@react-three/drei';
+import { RoundedBox } from '@react-three/drei';
+import { Mic } from 'lucide-react';
 import * as THREE from 'three';
 import { useStudioStore } from '../../store/useStudioStore';
 import { getWalnutWoodTextures } from '../../utils/proceduralTextures';
 import { GltfProp } from './GltfProp';
 import { OnAirSign } from './OnAirSign';
+import { StudioTooltip } from './StudioTooltip';
 
 export function VocalBooth() {
   const { theme, lang, isPlayingAudio, setActiveSection } = useStudioStore();
@@ -78,8 +80,8 @@ export function VocalBooth() {
 
   const label =
     lang === 'ar'
-      ? '🎙️ كبينة التسجيل الصوتي · استمع للعينات'
-      : '🎙️ Glass Vocal Booth · Listen to Voice Reels';
+      ? 'كبينة التسجيل الصوتي · استمع للعينات'
+      : 'Glass Vocal Booth · Listen to Voice Reels';
 
   const boothSlats = Array.from({ length: 14 }, (_, i) => -0.92 + i * 0.14);
 
@@ -467,11 +469,12 @@ export function VocalBooth() {
         </mesh>
 
         {hovered && (
-          <Html position={[0, 2.1, 0.35]} center distanceFactor={9}>
-            <div className="pointer-events-none whitespace-nowrap rounded-full bg-amber-500 px-3.5 py-1 text-xs font-bold text-slate-950 shadow-lg">
-              {label}
-            </div>
-          </Html>
+          <StudioTooltip
+            position={[0, 2.1, 0.35]}
+            icon={<Mic className="h-3.5 w-3.5" />}
+            label={label}
+            accent="amber"
+          />
         )}
       </group>
     </group>

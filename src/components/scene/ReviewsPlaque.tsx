@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, RoundedBox } from '@react-three/drei';
+import { RoundedBox } from '@react-three/drei';
+import { Star } from 'lucide-react';
 import * as THREE from 'three';
 import { useStudioStore } from '../../store/useStudioStore';
+import { StudioTooltip } from './StudioTooltip';
 
 function useReviewsPlaqueTexture() {
   return useMemo(() => {
@@ -112,7 +114,7 @@ export function ReviewsPlaque({
   });
 
   const label =
-    lang === 'ar' ? '⭐ آراء وتقييمات العملاء' : '⭐ Client Reviews & Ratings';
+    lang === 'ar' ? 'آراء وتقييمات العملاء' : 'Client Reviews & Ratings';
 
   return (
     <group
@@ -178,11 +180,12 @@ export function ReviewsPlaque({
       />
 
       {hovered && (
-        <Html position={[0, 0.68, 0.08]} center distanceFactor={8}>
-          <div className="pointer-events-none whitespace-nowrap rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-slate-950 shadow-lg">
-            {label}
-          </div>
-        </Html>
+        <StudioTooltip
+          position={[0, 0.68, 0.08]}
+          icon={<Star className="h-3.5 w-3.5 fill-current" />}
+          label={label}
+          accent="amber"
+        />
       )}
     </group>
   );

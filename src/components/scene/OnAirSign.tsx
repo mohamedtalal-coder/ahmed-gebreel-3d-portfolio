@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, RoundedBox } from '@react-three/drei';
+import { RoundedBox } from '@react-three/drei';
+import { Headphones } from 'lucide-react';
 import * as THREE from 'three';
 import { useStudioStore } from '../../store/useStudioStore';
+import { StudioTooltip } from './StudioTooltip';
 
 function useOnAirTexture() {
   return useMemo(() => {
@@ -86,7 +88,7 @@ export function OnAirSign({
   });
 
   const label =
-    lang === 'ar' ? '🎧 نبذة عن أحمد والمعدات' : '🎧 About Ahmed & Studio Gear';
+    lang === 'ar' ? 'نبذة عن أحمد والمعدات' : 'About Ahmed & Studio Gear';
 
   return (
     <group
@@ -141,11 +143,11 @@ export function OnAirSign({
       />
 
       {hovered && (
-        <Html position={[0, 0.28, 0.08]} center distanceFactor={8}>
-          <div className="pointer-events-none whitespace-nowrap rounded-full bg-slate-900/90 px-3 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
-            {label}
-          </div>
-        </Html>
+        <StudioTooltip
+          position={[0, 0.28, 0.08]}
+          icon={<Headphones className="h-3.5 w-3.5 text-amber-400" />}
+          label={label}
+        />
       )}
     </group>
   );

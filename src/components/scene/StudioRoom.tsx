@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { ContactShadows, Html, RoundedBox } from '@react-three/drei';
+import { ContactShadows, RoundedBox } from '@react-three/drei';
+import { Moon, Sun } from 'lucide-react';
 import * as THREE from 'three';
 import { useStudioStore } from '../../store/useStudioStore';
 import {
@@ -13,6 +14,7 @@ import { ClientLounge } from './ClientLounge';
 import { DeskSetup } from './DeskSetup';
 import { GltfProp } from './GltfProp';
 import { OutdoorTerrace } from './OutdoorTerrace';
+import { StudioTooltip } from './StudioTooltip';
 import { VocalBooth } from './VocalBooth';
 
 const DAY_BEAM_COLOR = new THREE.Color('#fff2c6');
@@ -127,9 +129,10 @@ export function StudioRoom() {
     const elapsed = state.clock.elapsedTime;
     const speed = Math.min(delta * 3.0, 1);
 
-    const breeze = Math.sin(elapsed * 0.9) * 0.018;
-    const hoverBoost = doorHovered ? 0.08 : 0;
-    const targetOpenAngle = (isDay ? 1.18 : 0.92) + hoverBoost + breeze;
+    // Day: doors swing wide open with gentle breeze; Night: 100% flush closed (0 rad)!
+    const breeze = isDay ? Math.sin(elapsed * 0.9) * 0.018 : 0;
+    const hoverBoost = isDay && doorHovered ? 0.08 : 0;
+    const targetOpenAngle = isDay ? 1.18 + hoverBoost + breeze : 0;
 
     if (backDoorRef.current) {
       backDoorRef.current.rotation.y = THREE.MathUtils.lerp(
@@ -168,11 +171,11 @@ export function StudioRoom() {
   const doorTooltip =
     lang === 'ar'
       ? theme === 'day'
-        ? '🌙 اضغط على باب الشرفة لاستوديو الليل'
-        : '☀️ اضغط على باب الشرفة لاستوديو النهار'
+        ? 'اضغط لإغلاق باب الشرفة (استوديو الليل)'
+        : 'اضغط لفتح باب الشرفة (استوديو النهار)'
       : theme === 'day'
-        ? '🌙 Click balcony doors for Night Studio'
-        : '☀️ Click balcony doors for Day Studio';
+        ? 'Click to close balcony doors (Night Studio)'
+        : 'Click to open balcony doors (Day Studio)';
 
   const leftSlats = Array.from({ length: 7 }, (_, i) => -1.32 + i * 0.085);
   const rightSlats = Array.from({ length: 7 }, (_, i) => 0.82 + i * 0.085);
@@ -234,37 +237,42 @@ export function StudioRoom() {
         />
       </mesh>
 
-      {/* Left Terrace Partition Wall (x = -1.9) with 2.0m-Wide Open French Glass Terrace Doors */}
-      {/* 1. Back pier (z: -2.70 to -1.70, depth 1.0m) */}
-      <mesh position={[-1.9, 1.525, -2.2]} castShadow receiveShadow>
-        <boxGeometry args={[0.16, 3.05, 1.0]} />
-        <meshStandardMaterial
-          color="#faf9f5"
-          bumpMap={plasterBump}
-          bumpScale={0.004}
-          roughness={0.88}
-        />
-      </mesh>
-      {/* 2. Front Lounge Gallery Pier (z: +0.30 to +2.70, depth 2.4m) */}
-      <mesh position={[-1.9, 1.525, 1.5]} castShadow receiveShadow>
-        <boxGeometry args={[0.16, 3.05, 2.4]} />
-        <meshStandardMaterial
-          color="#faf9f5"
-          bumpMap={plasterBump}
-          bumpScale={0.004}
-          roughness={0.88}
-        />
-      </mesh>
-      {/* 3. Header above French Terrace Doors (z: -1.70 to +0.30, y: 2.45 to 3.05) */}
-      <mesh position={[-1.9, 2.75, -0.7]} castShadow receiveShadow>
-        <boxGeometry args={[0.16, 0.6, 2.0]} />
-        <meshStandardMaterial
-          color="#faf9f5"
-          bumpMap={plasterBump}
-          bumpScale={0.004}
-          roughness={0.88}
-        />
-      </mesh>
+      {/* Left Balcony Partition Wall (x = -1.9) — stops pointer rays so Balcony behind wall cannot be clicked through the wall! */}
+      <group
+        onPointerOver={(e) => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* 1. Back pier (z: -2.70 to -1.70, depth 1.0m) */}
+        <mesh position={[-1.9, 1.525, -2.2]} castShadow receiveShadow>
+          <boxGeometry args={[0.16, 3.05, 1.0]} />
+          <meshStandardMaterial
+            color="#faf9f5"
+            bumpMap={plasterBump}
+            bumpScale={0.004}
+            roughness={0.88}
+          />
+        </mesh>
+        {/* 2. Front Lounge Gallery Pier (z: +0.30 to +2.70, depth 2.4m) */}
+        <mesh position={[-1.9, 1.525, 1.5]} castShadow receiveShadow>
+          <boxGeometry args={[0.16, 3.05, 2.4]} />
+          <meshStandardMaterial
+            color="#faf9f5"
+            bumpMap={plasterBump}
+            bumpScale={0.004}
+            roughness={0.88}
+          />
+        </mesh>
+        {/* 3. Header above French Balcony Doors (z: -1.70 to +0.30, y: 2.45 to 3.05) */}
+        <mesh position={[-1.9, 2.75, -0.7]} castShadow receiveShadow>
+          <boxGeometry args={[0.16, 0.6, 2.0]} />
+          <meshStandardMaterial
+            color="#faf9f5"
+            bumpMap={plasterBump}
+            bumpScale={0.004}
+            roughness={0.88}
+          />
+        </mesh>
+      </group>
 
       {/* Dark Charcoal Cutaway Wall Caps */}
       <mesh position={[1.21, 3.065, -2.64]}>
@@ -397,11 +405,17 @@ export function StudioRoom() {
         </mesh>
 
         {doorHovered && (
-          <Html position={[-1.75, 2.66, -0.7]} center distanceFactor={10}>
-            <div className="pointer-events-none whitespace-nowrap rounded-full bg-slate-900/90 px-3 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
-              {doorTooltip}
-            </div>
-          </Html>
+          <StudioTooltip
+            position={[-1.75, 2.66, -0.7]}
+            icon={
+              theme === 'day' ? (
+                <Moon className="h-3.5 w-3.5 text-indigo-300" />
+              ) : (
+                <Sun className="h-3.5 w-3.5 text-amber-400" />
+              )
+            }
+            label={doorTooltip}
+          />
         )}
       </group>
 

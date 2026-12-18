@@ -1,10 +1,12 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, RoundedBox } from '@react-three/drei';
+import { RoundedBox } from '@react-three/drei';
+import { Briefcase, CalendarCheck, LampDesk } from 'lucide-react';
 import * as THREE from 'three';
 import { useStudioStore } from '../../store/useStudioStore';
 import { getWalnutWoodTextures } from '../../utils/proceduralTextures';
 import { GltfProp } from './GltfProp';
+import { StudioTooltip } from './StudioTooltip';
 
 function useDawScreenTexture() {
   return useMemo(() => {
@@ -156,16 +158,16 @@ export function DeskSetup() {
   });
 
   const labels = {
-    monitor: lang === 'ar' ? '🎬 الأعمال والمشاريع' : '🎬 Featured Projects',
-    contact: lang === 'ar' ? '📩 احجز جلسة / تواصل' : '📩 Book & Contact',
+    monitor: lang === 'ar' ? 'العملاء والأعمال' : 'Clients & Work',
+    contact: lang === 'ar' ? 'احجز جلسة / تواصل' : 'Book & Contact',
     lamp:
       lang === 'ar'
         ? isLampOn
-          ? '💡 أطفئ مصباح المكتب'
-          : '💡 أشعل مصباح المكتب'
+          ? 'أطفئ مصباح المكتب'
+          : 'أشعل مصباح المكتب'
         : isLampOn
-          ? '💡 Turn Desk Lamp Off'
-          : '💡 Turn Desk Lamp On',
+          ? 'Turn Desk Lamp Off'
+          : 'Turn Desk Lamp On',
   };
 
   return (
@@ -317,11 +319,11 @@ export function DeskSetup() {
         />
 
         {hoveredItem === 'monitor' && (
-          <Html position={[0, 0.74, 0.05]} center distanceFactor={8}>
-            <div className="pointer-events-none whitespace-nowrap rounded-full bg-slate-900/90 px-3 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
-              {labels.monitor}
-            </div>
-          </Html>
+          <StudioTooltip
+            position={[0, 0.74, 0.05]}
+            icon={<Briefcase className="h-3.5 w-3.5 text-amber-400" />}
+            label={labels.monitor}
+          />
         )}
       </group>
 
@@ -477,11 +479,11 @@ export function DeskSetup() {
         </group>
 
         {hoveredItem === 'contact' && (
-          <Html position={[0.08, 0.36, 0]} center distanceFactor={8}>
-            <div className="pointer-events-none whitespace-nowrap rounded-full bg-slate-900/90 px-3 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
-              {labels.contact}
-            </div>
-          </Html>
+          <StudioTooltip
+            position={[0.08, 0.36, 0]}
+            icon={<CalendarCheck className="h-3.5 w-3.5 text-emerald-400" />}
+            label={labels.contact}
+          />
         )}
       </group>
 
@@ -540,11 +542,11 @@ export function DeskSetup() {
         />
 
         {hoveredItem === 'lamp' && (
-          <Html position={[-0.22, 0.62, 0]} center distanceFactor={8}>
-            <div className="pointer-events-none whitespace-nowrap rounded-full bg-slate-900/90 px-3 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
-              {labels.lamp}
-            </div>
-          </Html>
+          <StudioTooltip
+            position={[-0.22, 0.62, 0]}
+            icon={<LampDesk className="h-3.5 w-3.5 text-amber-400" />}
+            label={labels.lamp}
+          />
         )}
       </group>
 

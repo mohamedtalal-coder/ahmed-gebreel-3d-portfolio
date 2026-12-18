@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
   Building2,
+  CheckCircle2,
+  Clock,
   ExternalLink,
   Headphones,
   Mail,
@@ -293,8 +295,9 @@ export function SectionDrawer() {
                     <p className={`mt-1.5 text-xs leading-relaxed ${mutedText}`}>
                       {srv.desc[lang]}
                     </p>
-                    <div className={`mt-2 text-[10px] font-semibold ${mutedText}`}>
-                      ⏱ {srv.turnaround[lang]}
+                    <div className={`mt-2 inline-flex items-center gap-1 text-[10px] font-semibold ${mutedText}`}>
+                      <Clock className="h-3 w-3 shrink-0 text-amber-500" />
+                      <span>{srv.turnaround[lang]}</span>
                     </div>
                   </article>
                 ))}
@@ -302,13 +305,14 @@ export function SectionDrawer() {
             </div>
 
             <div
-              className={`rounded-2xl border p-3 text-xs font-semibold ${
+              className={`flex items-start gap-2 rounded-2xl border p-3 text-xs font-semibold ${
                 isDay
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
                   : 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200'
               }`}
             >
-              {copy.freeSampleNote}
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+              <span>{copy.freeSampleNote}</span>
             </div>
           </>
         )}

@@ -1,10 +1,12 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, RoundedBox } from '@react-three/drei';
+import { RoundedBox } from '@react-three/drei';
+import { Building2 } from 'lucide-react';
 import * as THREE from 'three';
 import { useStudioStore } from '../../store/useStudioStore';
 import { getWalnutWoodTextures } from '../../utils/proceduralTextures';
 import { GltfProp } from './GltfProp';
+import { StudioTooltip } from './StudioTooltip';
 
 function useCityWindowTexture() {
   return useMemo(() => {
@@ -192,8 +194,8 @@ export function OutdoorTerrace() {
 
   const terraceLabel =
     lang === 'ar'
-      ? '🌆 شرفة الاستوديو · احجز جلسة'
-      : '🌆 Skyline Balcony · Book a Session';
+      ? 'شرفة الاستوديو · احجز جلسة'
+      : 'Skyline Balcony · Book a Session';
 
   return (
     <group name="outdoor-terrace-and-skyline">
@@ -375,11 +377,11 @@ export function OutdoorTerrace() {
         </Suspense>
 
         {hovered && (
-          <Html position={[-3.1, 1.45, 0.25]} center distanceFactor={10}>
-            <div className="pointer-events-none whitespace-nowrap rounded-full bg-slate-900/90 px-3 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
-              {terraceLabel}
-            </div>
-          </Html>
+          <StudioTooltip
+            position={[-3.1, 1.45, 0.25]}
+            icon={<Building2 className="h-3.5 w-3.5 text-amber-400" />}
+            label={terraceLabel}
+          />
         )}
       </group>
 
