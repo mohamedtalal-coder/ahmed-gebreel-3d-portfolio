@@ -340,39 +340,39 @@ export function OutdoorTerrace() {
           decay={2}
         />
 
-        {/* Outdoor Terrace Lounge Seating & Greenery */}
+        {/* Outdoor Balcony Lounge Seating & Greenery (spaced cleanly clear of open doors & table) */}
         <Suspense fallback={null}>
           <GltfProp
             url="/models/loungeDesignChair.glb"
-            position={[-3.35, -0.01, 1.15]}
-            rotation={[0, Math.PI * 0.68, 0]}
-            targetHeight={0.78}
+            position={[-3.52, -0.01, 1.52]}
+            rotation={[0, Math.PI * 0.72, 0]}
+            targetHeight={0.58}
             overrideColor="#334155"
           />
           <GltfProp
             url="/models/loungeDesignChair.glb"
-            position={[-3.35, -0.01, -0.65]}
-            rotation={[0, Math.PI * 0.32, 0]}
-            targetHeight={0.78}
+            position={[-3.52, -0.01, -1.78]}
+            rotation={[0, Math.PI * 0.28, 0]}
+            targetHeight={0.58}
             overrideColor="#334155"
           />
           <GltfProp
             url="/models/tableCoffeeGlass.glb"
-            position={[-3.1, -0.01, 0.25]}
-            rotation={[0, 0, 0]}
-            targetHeight={0.42}
+            position={[-3.48, -0.01, -0.12]}
+            rotation={[0, Math.PI / 2, 0]}
+            targetHeight={0.34}
           />
           <GltfProp
             url="/models/pottedPlant.glb"
-            position={[-3.85, -0.01, -2.15]}
+            position={[-3.95, -0.01, -2.35]}
             rotation={[0, 0.5, 0]}
-            targetHeight={1.08}
+            targetHeight={0.96}
           />
           <GltfProp
             url="/models/pottedPlant.glb"
-            position={[-3.85, -0.01, 2.15]}
+            position={[-3.95, -0.01, 2.35]}
             rotation={[0, -0.7, 0]}
-            targetHeight={0.96}
+            targetHeight={0.92}
           />
         </Suspense>
 

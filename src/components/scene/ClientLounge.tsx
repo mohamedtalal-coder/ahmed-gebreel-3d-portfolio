@@ -116,38 +116,38 @@ export function ClientLounge() {
         decay={2}
       />
 
-      {/* CC0 Designer Lounge Furniture */}
+      {/* CC0 Designer Lounge Furniture (spaced cleanly with zero overlaps) */}
       <Suspense fallback={null}>
         {/* Plush Indigo Velvet Client Sofa facing into the studio */}
         <GltfProp
           url="/models/loungeDesignSofa.glb"
-          position={[0.1, 0, 2.18]}
+          position={[-0.15, 0, 2.24]}
           rotation={[0, Math.PI, 0]}
-          targetHeight={0.8}
+          targetHeight={0.68}
           overrideColor="#27364f"
         />
 
-        {/* Warm Cognac Leather Accent Armchair (spaced cleanly beside the sofa) */}
+        {/* Warm Cognac Leather Accent Armchair (generous clearance beside sofa & table) */}
         <GltfProp
           url="/models/loungeDesignChair.glb"
-          position={[1.64, 0, 1.24]}
-          rotation={[0, -Math.PI / 2 - 0.32, 0]}
-          targetHeight={0.8}
+          position={[1.82, 0, 1.32]}
+          rotation={[0, -Math.PI / 2 - 0.28, 0]}
+          targetHeight={0.66}
           overrideColor="#8f5134"
         />
 
-        {/* Glass & Wood Coffee Table with Script Book Stack */}
+        {/* Glass & Wood Coffee Table with Script Book Stack (clear legroom from sofa) */}
         <GltfProp
           url="/models/tableCoffeeGlass.glb"
-          position={[0.1, 0, 1.32]}
+          position={[-0.12, 0, 1.15]}
           rotation={[0, 0, 0]}
-          targetHeight={0.42}
+          targetHeight={0.36}
         />
         <GltfProp
           url="/models/books.glb"
-          position={[0.18, 0.42, 1.32]}
-          rotation={[0, 0.5, 0]}
-          targetHeight={0.14}
+          position={[-0.06, 0.36, 1.15]}
+          rotation={[0, 0.45, 0]}
+          targetHeight={0.12}
         />
 
         {/* Standing Floor Lamp in the Lounge Corner */}

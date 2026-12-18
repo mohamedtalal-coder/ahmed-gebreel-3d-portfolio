@@ -1,13 +1,38 @@
-import { Moon, Sun, Globe } from 'lucide-react';
+import { Globe, Moon, Sun, Volume2, VolumeX } from 'lucide-react';
 import { UI_COPY } from '../../data/i18n';
 import { ABOUT_DATA } from '../../data/portfolioData';
 import { useStudioStore, type SectionId } from '../../store/useStudioStore';
+import { ambientSoundscape } from '../../utils/ambientSoundscape';
 
 const NAV_ITEMS: SectionId[] = ['reels', 'projects', 'reviews', 'about', 'contact'];
 
 export function Navbar() {
-  const { theme, lang, activeSection, toggleTheme, toggleLang, setActiveSection } =
-    useStudioStore();
+  const {
+    theme,
+    lang,
+    activeSection,
+    ambientSoundOn,
+    toggleTheme,
+    toggleLang,
+    toggleAmbientSound,
+    setActiveSection,
+  } = useStudioStore();
+
+  const handleToggleAmbient = () => {
+    const next = !ambientSoundOn;
+    toggleAmbientSound();
+    ambientSoundscape.setTheme(theme);
+    ambientSoundscape.setEnabled(next);
+  };
+
+  const soundTooltip =
+    lang === 'ar'
+      ? ambientSoundOn
+        ? 'أصوات الطبيعة المحيطة: مفعّلة'
+        : 'أصوات الطبيعة المحيطة: صامت'
+      : ambientSoundOn
+        ? 'Natural Ambient Sound: On'
+        : 'Natural Ambient Sound: Muted';
 
   const t = UI_COPY[lang];
   const isDay = theme === 'day';
@@ -71,8 +96,30 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Controls: Language + Day/Night */}
+        {/* Controls: Ambient Sound + Language + Day/Night */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleAmbient}
+            title={soundTooltip}
+            aria-label={soundTooltip}
+            className={`flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
+              ambientSoundOn
+                ? isDay
+                  ? 'border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100'
+                  : 'border-amber-400/30 bg-amber-400/15 text-amber-300 hover:bg-amber-400/25'
+                : isDay
+                  ? 'border-slate-200 bg-white/80 text-slate-400 hover:bg-slate-100 hover:text-slate-700'
+                  : 'border-white/10 bg-white/5 text-slate-400 hover:bg-white/15 hover:text-white'
+            }`}
+          >
+            {ambientSoundOn ? (
+              <Volume2 className="h-3.5 w-3.5" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={toggleLang}

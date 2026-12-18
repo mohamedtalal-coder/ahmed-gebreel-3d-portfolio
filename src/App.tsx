@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { StudioCanvas } from './components/scene/StudioCanvas';
 import { HeroIntroCard } from './components/ui/HeroIntroCard';
 import { MediaModals } from './components/ui/MediaModals';
@@ -9,16 +9,59 @@ import { StudioLoader } from './components/ui/StudioLoader';
 import { TourRail } from './components/ui/TourRail';
 import { UI_COPY } from './data/i18n';
 import { useStudioStore } from './store/useStudioStore';
+import { ambientSoundscape } from './utils/ambientSoundscape';
 
 export function App() {
-  const { lang, theme, activeTrackId } = useStudioStore();
+  const {
+    lang,
+    theme,
+    activeTrackId,
+    isPlayingAudio,
+    youtubeModal,
+    ambientSoundOn,
+  } = useStudioStore();
   const t = UI_COPY[lang];
   const isDay = theme === 'day';
+  const audioUnlockedRef = useRef(false);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
+
+  // Unlock natural ambient soundscape cleanly on the first user gesture
+  useEffect(() => {
+    const unlock = () => {
+      if (audioUnlockedRef.current) return;
+      audioUnlockedRef.current = true;
+      if (useStudioStore.getState().ambientSoundOn) {
+        ambientSoundscape.setTheme(useStudioStore.getState().theme);
+        ambientSoundscape.setEnabled(true);
+      }
+    };
+    window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, []);
+
+  // Sync manual mute/unmute toggle
+  useEffect(() => {
+    if (!audioUnlockedRef.current && ambientSoundOn) return;
+    ambientSoundscape.setEnabled(ambientSoundOn);
+  }, [ambientSoundOn]);
+
+  // Smoothly crossfade Day (morning breeze + birds) <-> Night (calm night air + crickets)
+  useEffect(() => {
+    ambientSoundscape.setTheme(theme);
+  }, [theme]);
+
+  // Automatically duck ambient sound while Ahmed's voice demos or YouTube videos play
+  useEffect(() => {
+    ambientSoundscape.setDucked(isPlayingAudio || Boolean(youtubeModal));
+  }, [isPlayingAudio, youtubeModal]);
 
   return (
     <main className="relative h-screen w-screen overflow-hidden">

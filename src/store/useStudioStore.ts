@@ -14,6 +14,7 @@ interface StudioState {
   lang: StudioLang;
   activeSection: SectionId | null;
   lampOverride: boolean | null;
+  ambientSoundOn: boolean;
   isPlayingAudio: boolean;
   activeTrackId: string | null;
   youtubeModal: YoutubeModalPayload | null;
@@ -23,6 +24,7 @@ interface StudioState {
   toggleLang: () => void;
   setActiveSection: (section: SectionId | null) => void;
   toggleLamp: () => void;
+  toggleAmbientSound: () => void;
   setAudioState: (trackId: string | null, playing: boolean) => void;
   openYoutubeModal: (payload: YoutubeModalPayload) => void;
   closeYoutubeModal: () => void;
@@ -34,6 +36,7 @@ export const useStudioStore = create<StudioState>((set) => ({
   lang: 'en',
   activeSection: null,
   lampOverride: null,
+  ambientSoundOn: true,
   isPlayingAudio: false,
   activeTrackId: null,
   youtubeModal: null,
@@ -55,6 +58,8 @@ export const useStudioStore = create<StudioState>((set) => ({
           : state.theme === 'night';
       return { lampOverride: !currentOn };
     }),
+  toggleAmbientSound: () =>
+    set((state) => ({ ambientSoundOn: !state.ambientSoundOn })),
   setAudioState: (trackId, playing) =>
     set({ activeTrackId: trackId, isPlayingAudio: playing }),
   openYoutubeModal: (payload) =>
