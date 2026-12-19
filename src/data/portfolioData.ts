@@ -13,10 +13,7 @@ export interface VoiceReel {
   languageTag: LocalizedText;
   durationLabel: string;
   durationSec: number;
-  youtubeId?: string;
-  youtubeUrl?: string;
-  audioUrl?: string;
-  previewBaseHz: number;
+  audioUrl: string;
 }
 
 export interface NotableClient {
@@ -58,94 +55,84 @@ export interface PlatformProfile {
 
 export const VOICE_REELS: VoiceReel[] = [
   {
-    id: 'demo-1',
+    id: 'core-istanbul',
     title: {
-      en: 'Arabic Luxury Perfume — "Aura of Elegance"',
-      ar: 'إعلان عطور براند عربي — "سحر الحضور"',
+      en: 'Core Istanbul Advertising — Commercial Spot',
+      ar: 'إعلان شركة كور إسطنبول للدعاية والإعلان',
     },
     description: {
-      en: 'Dynamic commercial voiceover produced for MSC Digital Marketing (UAE).',
-      ar: 'تعليق صوتي إعلاني بالفصحى البيضاء لصالح شركة MSC للتسويق بالإمارات.',
+      en: 'Dynamic, broadcast-ready commercial voice-over produced for Core Istanbul Advertising.',
+      ar: 'تعليق صوتي إعلاني حيوي واحترافي لصالح شركة كور إسطنبول للدعاية والإعلان.',
     },
-    category: { en: 'Commercial', ar: 'إعلاني' },
-    languageTag: { en: 'White Standard / Egyptian', ar: 'فصحى بيضاء / مصري' },
-    durationLabel: '00:45',
-    durationSec: 18,
-    youtubeId: 'M0cemoslm7Q',
-    youtubeUrl: 'https://youtu.be/M0cemoslm7Q?si=FblXR9-4HQRWL9fA',
-    previewBaseHz: 220,
-  },
-  {
-    id: 'demo-2',
-    title: {
-      en: 'Historical Narration: Epochs of Civilization',
-      ar: 'سرد وثائقي: تاريخ الأندلس وحضارة القرون',
-    },
-    description: {
-      en: 'Cinematic documentary narration on ancient history & wildlife in resonant diction.',
-      ar: 'تعليق صوتي وثائقي رصين عن عالم الحيوانات البرية وتاريخ الحضارات.',
-    },
-    category: { en: 'Documentary', ar: 'وثائقي وسردي' },
-    languageTag: { en: 'Classical Arabic', ar: 'فصحى رصينة' },
-    durationLabel: '01:20',
+    category: { en: 'Commercial', ar: 'إعلان تجاري' },
+    languageTag: { en: 'Arabic · Dynamic Promo', ar: 'عربي · أداء إعلاني' },
+    durationLabel: '00:20',
     durationSec: 20,
-    youtubeId: 'ZZBHVVxUJGk',
-    youtubeUrl: 'https://youtu.be/ZZBHVVxUJGk?si=ktF5R9iDd77Emg6T',
-    previewBaseHz: 174.61,
+    audioUrl: '/audio/core-istanbul.mp3',
   },
   {
-    id: 'demo-3',
+    id: 'sokhna-hills',
     title: {
-      en: 'Hospital Network & Healthcare Call Tree',
-      ar: 'شجرة الاتصال لمجموعة مستشفيات ومراكز طبية',
+      en: 'Sokhna Hills — Real Estate Commercial',
+      ar: 'مشروع سخنة هيلز العقاري (Sokhna Hills)',
     },
     description: {
-      en: 'Authoritative, courteous telephone IVR prompts building trust from the first ring.',
-      ar: 'تعليق صوتي للرد الآلي الهاتفي يعزز احترافية وموثوقية المؤسسات الطبية.',
+      en: 'Warm, persuasive real-estate campaign narration highlighting luxury coastal living.',
+      ar: 'إعلان عقاري بنبرة فخمة ومقنعة لمشروع سخنة هيلز السياحي.',
+    },
+    category: { en: 'Real Estate', ar: 'إعلان عقاري' },
+    languageTag: { en: 'Arabic · Warm & Luxury', ar: 'عربي · فخم ومقنع' },
+    durationLabel: '00:47',
+    durationSec: 47,
+    audioUrl: '/audio/sokhna-hills.mp3',
+  },
+  {
+    id: 'smile-art',
+    title: {
+      en: 'Smile Art — Healthcare & Aesthetics Spot',
+      ar: 'عيادات سمايل آرت (Smile Art)',
+    },
+    description: {
+      en: 'Friendly, reassuring commercial read tailored for dental and aesthetic clinics.',
+      ar: 'تعليق صوتي ودود وواضح يناسب العيادات والمراكز الطبية والتجميلية.',
+    },
+    category: { en: 'Healthcare Ad', ar: 'إعلان طبي' },
+    languageTag: { en: 'Arabic · Friendly & Crisp', ar: 'عربي · ودود وواضح' },
+    durationLabel: '00:45',
+    durationSec: 45,
+    audioUrl: '/audio/smile-art.mp3',
+  },
+  {
+    id: 'tabrak-najd-ivr',
+    title: {
+      en: 'Tabrak Najd — Corporate IVR System',
+      ar: 'الرد الآلي الهاتفي — تبارك نجد (IVR)',
+    },
+    description: {
+      en: 'Authoritative, courteous telephone call-tree prompts in crisp formal Arabic.',
+      ar: 'رسائل رد آلي هاتفي احترافية ووقورة بالفصحى الرسمية لشركة تبارك نجد.',
     },
     category: { en: 'Corporate IVR', ar: 'رد آلي IVR' },
     languageTag: { en: 'Formal Standard Arabic', ar: 'فصحى رسمية' },
-    durationLabel: '00:35',
-    durationSec: 15,
-    youtubeId: 'Lrlueyb4g98',
-    youtubeUrl: 'https://youtu.be/Lrlueyb4g98?si=FQ5EfDLgPrEHkZ7b',
-    previewBaseHz: 246.94,
+    durationLabel: '00:30',
+    durationSec: 30,
+    audioUrl: '/audio/tabrak-najd-ivr.mp3',
   },
   {
-    id: 'demo-4',
+    id: 'poetry',
     title: {
-      en: 'FinTech Startup Digital Platform Showcase',
-      ar: 'فيديو تعريفي لشركة تقنية مالية (FinTech)',
+      en: 'Arabic Poetry & Literary Narration',
+      ar: 'إلقاء شعري وأداء أدبي سردي',
     },
     description: {
-      en: 'Vibrant, contemporary pacing tailored for digital apps and fintech innovators.',
-      ar: 'نبرة صوتية حيوية وعصرية تناسب شركات التكنولوجيا وتطبيقات الهاتف الذكية.',
+      en: 'Deep, expressive classical Arabic recitation showcasing resonance and dramatic pacing.',
+      ar: 'إلقاء شعري وأداء أدبي عميق يبرز فخامة النبرة والإحساس في الفصحى الرصينة.',
     },
-    category: { en: 'Corporate Explainer', ar: 'فيديو تعريفي' },
-    languageTag: { en: 'Egyptian / MSA', ar: 'مصري / فصحى' },
-    durationLabel: '01:05',
-    durationSec: 16,
-    youtubeId: 'M0cemoslm7Q',
-    youtubeUrl: 'https://youtu.be/M0cemoslm7Q',
-    previewBaseHz: 261.63,
-  },
-  {
-    id: 'demo-5',
-    title: {
-      en: 'Epic Literary Drama & Audiobook Narration',
-      ar: 'رواية درامية وكتاب صوتي — الفصل الأول',
-    },
-    description: {
-      en: 'Immersive multi-character voicing, nuanced pacing, and captivating narrative atmosphere.',
-      ar: 'تقمص متقن وتلوين صوتي سردي يحافظ على تفاعل المستمع عبر فصول الرواية.',
-    },
-    category: { en: 'Audiobooks', ar: 'كتب صوتية' },
-    languageTag: { en: 'Modern Standard Arabic', ar: 'العربية الفصحى' },
-    durationLabel: '02:10',
-    durationSec: 18,
-    youtubeId: 'ZZBHVVxUJGk',
-    youtubeUrl: 'https://youtu.be/ZZBHVVxUJGk',
-    previewBaseHz: 196,
+    category: { en: 'Poetry & Narration', ar: 'شعر وسرد أدبي' },
+    languageTag: { en: 'Classical Arabic', ar: 'فصحى رصينة' },
+    durationLabel: '00:56',
+    durationSec: 56,
+    audioUrl: '/audio/poetry.mp3',
   },
 ];
 
@@ -446,11 +433,11 @@ export const DRAWER_COPY: Record<
     close: 'Close',
     resetView: 'Full Loft View',
     reelsSubtitle:
-      'Watch real voiceover recordings directly inside the studio player.',
-    watchVideo: 'Watch Recording',
-    play: 'Preview',
+      'Listen to Ahmed’s studio voice-over recordings—the 3D ON AIR sign & DAW monitor react live.',
+    watchVideo: 'Listen Now',
+    play: 'Listen',
     pause: 'Pause',
-    playingNow: 'ON AIR · Live',
+    playingNow: 'ON AIR · Playing',
     projectsSubtitle:
       'Trusted by leading regional brands across healthcare, industry, media & real estate.',
     clientsTitle: 'Notable Clients & Partners',
@@ -486,10 +473,10 @@ export const DRAWER_COPY: Record<
     close: 'إغلاق',
     resetView: 'عرض الاستوديو كاملاً',
     reelsSubtitle:
-      'شاهد واستمع للعينات الصوتية المسجلة مباشرة داخل الاستوديو.',
-    watchVideo: 'مشاهدة التسجيل',
-    play: 'معاينة',
-    pause: 'إيقاف',
+      'استمع للعينات الصوتية الحقيقية بجودة الاستوديو—وشاهد إشارة ON AIR تتفاعل مباشرة.',
+    watchVideo: 'استمع الآن',
+    play: 'تشغيل',
+    pause: 'إيقاف مؤقت',
     playingNow: 'على الهواء',
     projectsSubtitle:
       'بصمة صوتية معتمدة لدى مؤسسات رائدة في الرعاية الصحية والصناعة والعقارات والإعلام.',

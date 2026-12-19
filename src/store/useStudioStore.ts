@@ -4,11 +4,6 @@ export type StudioTheme = 'day' | 'night';
 export type StudioLang = 'en' | 'ar';
 export type SectionId = 'reels' | 'projects' | 'reviews' | 'about' | 'contact';
 
-export interface YoutubeModalPayload {
-  youtubeId: string;
-  title: string;
-}
-
 interface StudioState {
   theme: StudioTheme;
   lang: StudioLang;
@@ -17,7 +12,6 @@ interface StudioState {
   ambientSoundOn: boolean;
   isPlayingAudio: boolean;
   activeTrackId: string | null;
-  youtubeModal: YoutubeModalPayload | null;
   reviewImageModal: string | null;
   toggleTheme: () => void;
   setTheme: (theme: StudioTheme) => void;
@@ -26,8 +20,6 @@ interface StudioState {
   toggleLamp: () => void;
   toggleAmbientSound: () => void;
   setAudioState: (trackId: string | null, playing: boolean) => void;
-  openYoutubeModal: (payload: YoutubeModalPayload) => void;
-  closeYoutubeModal: () => void;
   setReviewImageModal: (src: string | null) => void;
 }
 
@@ -39,7 +31,6 @@ export const useStudioStore = create<StudioState>((set) => ({
   ambientSoundOn: true,
   isPlayingAudio: false,
   activeTrackId: null,
-  youtubeModal: null,
   reviewImageModal: null,
   toggleTheme: () =>
     set((state) => ({
@@ -62,15 +53,5 @@ export const useStudioStore = create<StudioState>((set) => ({
     set((state) => ({ ambientSoundOn: !state.ambientSoundOn })),
   setAudioState: (trackId, playing) =>
     set({ activeTrackId: trackId, isPlayingAudio: playing }),
-  openYoutubeModal: (payload) =>
-    set({
-      youtubeModal: payload,
-      isPlayingAudio: true, // Lights up 3D ON AIR sign & Vocal Booth while watching!
-    }),
-  closeYoutubeModal: () =>
-    set((state) => ({
-      youtubeModal: null,
-      isPlayingAudio: state.activeTrackId ? state.isPlayingAudio : false,
-    })),
   setReviewImageModal: (src) => set({ reviewImageModal: src }),
 }));

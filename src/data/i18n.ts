@@ -14,7 +14,6 @@ export const UI_COPY: Record<
     heroSubline: string;
     heroPlayDemo: string;
     heroPauseDemo: string;
-    heroWatchVideo: string;
     heroStartTour: string;
     tourOverview: string;
     tourZones: Record<SectionId, string>;
@@ -33,9 +32,8 @@ export const UI_COPY: Record<
     heroHeadline: 'A Voice That Lingers in Memory — For a Greater Impact.',
     heroSubline:
       '150+ broadcast deliveries across Commercials, Documentaries, Audiobooks & IVR · Cairo, Egypt (Global Remote Studio).',
-    heroPlayDemo: 'Studio Preview',
+    heroPlayDemo: 'Listen to Real Demo',
     heroPauseDemo: 'On Air · Pause',
-    heroWatchVideo: 'Watch Real Demo',
     heroStartTour: 'Tour the Studio',
     tourOverview: 'Studio Loft Overview',
     tourZones: {
@@ -65,9 +63,8 @@ export const UI_COPY: Record<
     heroHeadline: 'صوت احترافي.. لرسالة أعمق وبصمة تدوم.',
     heroSubline:
       'أكثر من 150 مشروعاً صوتياً للإعلانات والوثائقيات والكتب الصوتية والرد الآلي من استوديو احترافي معزول.',
-    heroPlayDemo: 'معاينة الاستوديو',
+    heroPlayDemo: 'استمع لعينة حقيقية',
     heroPauseDemo: 'على الهواء · إيقاف',
-    heroWatchVideo: 'شاهد عينة حقيقية',
     heroStartTour: 'ابدأ جولة الاستوديو',
     tourOverview: 'نظرة عامة على الاستوديو',
     tourZones: {

@@ -8,14 +8,15 @@ import {
   Mail,
   MapPin,
   Maximize2,
+  Pause,
   Phone,
+  Play,
   Radio,
   RotateCcw,
   Send,
   ShieldCheck,
   Sparkles,
   Star,
-  Youtube,
   X,
 } from 'lucide-react';
 import { UI_COPY } from '../../data/i18n';
@@ -38,35 +39,40 @@ export function SectionDrawer() {
     theme,
     lang,
     activeSection,
+    activeTrackId,
     isPlayingAudio,
-    youtubeModal,
     reviewImageModal,
     setActiveSection,
     setAudioState,
-    openYoutubeModal,
     setReviewImageModal,
   } = useStudioStore();
 
+  const [audioProgress, setAudioProgress] = useState(0);
   const [formName, setFormName] = useState('');
   const [formPhone, setFormPhone] = useState('');
   const [formType, setFormType] = useState('');
   const [formDetails, setFormDetails] = useState('');
 
-  // Close drawer with Escape key (only when no top lightbox modal is open)
+  useEffect(() => {
+    return studioAudio.subscribe(
+      (pct) => setAudioProgress(pct),
+      () => {
+        const currentId = useStudioStore.getState().activeTrackId;
+        setAudioState(currentId, false);
+      }
+    );
+  }, [setAudioState]);
+
+  // Close drawer with Escape key (only when review screenshot modal is closed)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.key === 'Escape' &&
-        activeSection &&
-        !youtubeModal &&
-        !reviewImageModal
-      ) {
+      if (e.key === 'Escape' && activeSection && !reviewImageModal) {
         setActiveSection(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeSection, youtubeModal, reviewImageModal, setActiveSection]);
+  }, [activeSection, reviewImageModal, setActiveSection]);
 
   if (!activeSection) return null;
 
@@ -74,14 +80,25 @@ export function SectionDrawer() {
   const navTitle = UI_COPY[lang].nav[activeSection];
   const copy = DRAWER_COPY[lang];
 
-  const handleWatchYoutube = (reel: VoiceReel) => {
-    if (!reel.youtubeId) return;
-    studioAudio.stop();
-    setAudioState(null, false);
-    openYoutubeModal({
-      youtubeId: reel.youtubeId,
-      title: reel.title[lang],
-    });
+  const handleToggleReel = (reel: VoiceReel) => {
+    if (activeTrackId === reel.id && isPlayingAudio) {
+      studioAudio.pause();
+      setAudioState(reel.id, false);
+    } else {
+      studioAudio.play(reel);
+      setAudioState(reel.id, true);
+    }
+  };
+
+  const handleTrackSeek = (
+    e: React.MouseEvent<HTMLDivElement>,
+    reel: VoiceReel
+  ) => {
+    if (activeTrackId !== reel.id) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const rawPct = (e.clientX - rect.left) / rect.width;
+    const pct = lang === 'ar' ? 1 - rawPct : rawPct;
+    studioAudio.seek(pct);
   };
 
   const handleWhatsappSubmit = (e: React.FormEvent) => {
@@ -108,7 +125,11 @@ export function SectionDrawer() {
   return (
     <aside
       aria-label={navTitle}
-      className={`fixed inset-x-2.5 bottom-2.5 top-auto z-20 flex h-[46vh] max-h-[430px] flex-col overflow-hidden rounded-3xl border shadow-2xl backdrop-blur-xl transition-all duration-300 md:inset-x-auto md:bottom-20 md:end-6 md:top-24 md:h-auto md:max-h-none md:w-full md:max-w-md ${
+      className={`fixed inset-x-2.5 top-auto z-20 flex flex-col overflow-hidden rounded-3xl border shadow-2xl backdrop-blur-xl transition-all duration-300 md:inset-x-auto md:bottom-20 md:end-6 md:top-24 md:h-auto md:max-h-none md:w-full md:max-w-md ${
+        activeTrackId
+          ? 'bottom-20 h-[40vh] max-h-[380px]'
+          : 'bottom-2.5 h-[46vh] max-h-[430px]'
+      } ${
         isDay
           ? 'border-white/80 bg-white/90 text-slate-900 shadow-slate-900/10'
           : 'border-white/15 bg-slate-950/88 text-slate-100 shadow-black/60'
@@ -147,60 +168,103 @@ export function SectionDrawer() {
 
       {/* Scrollable Body */}
       <div className="flex-1 space-y-3.5 overflow-y-auto p-5">
-        {/* 1. VOICE REELS (Real YouTube Recordings — Zero Synth Whistle!) */}
+        {/* 1. VOICE REELS (Real Studio MP3 Recordings with Native Play/Pause & Seek) */}
         {activeSection === 'reels' &&
           VOICE_REELS.map((reel) => {
-            const watchingThis = youtubeModal?.youtubeId === reel.youtubeId && youtubeModal?.title === reel.title[lang];
+            const isSelected = activeTrackId === reel.id;
+            const playingThis = isSelected && isPlayingAudio;
             return (
               <div
                 key={reel.id}
                 className={`rounded-2xl border p-3.5 transition-all ${
-                  watchingThis
+                  playingThis
                     ? isDay
                       ? 'border-amber-400 bg-amber-50/90 shadow-sm'
                       : 'border-amber-400/50 bg-amber-500/10 shadow-sm'
                     : cardSurface
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
-                        isDay
-                          ? 'bg-amber-500/15 text-amber-700'
-                          : 'bg-amber-400/15 text-amber-300'
-                      }`}
-                    >
-                      {reel.category[lang]}
-                    </span>
-                    <span className={`text-[10px] font-medium ${mutedText}`}>
-                      {reel.languageTag[lang]}
-                    </span>
+                <div className="flex items-start gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleReel(reel)}
+                    aria-label={playingThis ? copy.pause : copy.play}
+                    className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform active:scale-95 ${
+                      playingThis
+                        ? 'bg-red-500 text-white shadow-md shadow-red-500/30'
+                        : 'bg-amber-500 text-slate-950 shadow-sm shadow-amber-500/25 hover:bg-amber-400'
+                    }`}
+                  >
+                    {playingThis ? (
+                      <Pause className="h-4 w-4 fill-current" />
+                    ) : (
+                      <Play className="h-4 w-4 fill-current" />
+                    )}
+                  </button>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                            isDay
+                              ? 'bg-amber-500/15 text-amber-700'
+                              : 'bg-amber-400/15 text-amber-300'
+                          }`}
+                        >
+                          {reel.category[lang]}
+                        </span>
+                        <span className={`text-[10px] font-medium ${mutedText}`}>
+                          {reel.languageTag[lang]}
+                        </span>
+                      </div>
+                      <span
+                        dir="ltr"
+                        className={`shrink-0 font-mono text-[11px] ${mutedText}`}
+                      >
+                        {reel.durationLabel}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-1.5 text-sm font-bold leading-snug">
+                      {reel.title[lang]}
+                    </h3>
+                    <p className={`mt-0.5 text-xs leading-relaxed ${mutedText}`}>
+                      {reel.description[lang]}
+                    </p>
+
+                    {/* Live scrubbable progress bar for the active audio track */}
+                    {isSelected && (
+                      <div className="mt-2.5 space-y-1">
+                        <div
+                          onClick={(e) => handleTrackSeek(e, reel)}
+                          className="cursor-pointer py-1"
+                        >
+                          <div
+                            className={`h-1.5 w-full overflow-hidden rounded-full ${
+                              isDay ? 'bg-slate-200' : 'bg-white/15'
+                            }`}
+                          >
+                            <div
+                              className={`h-full rounded-full transition-all duration-100 ${
+                                playingThis ? 'bg-red-500' : 'bg-amber-500'
+                              }`}
+                              style={{
+                                width: `${Math.round(audioProgress * 100)}%`,
+                              }}
+                            />
+                          </div>
+                        </div>
+                        {playingThis && (
+                          <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-red-500">
+                            <Radio className="h-3 w-3 animate-pulse" />
+                            <span>{copy.playingNow}</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
-                  <span className={`shrink-0 font-mono text-[11px] ${mutedText}`}>
-                    {reel.durationLabel}
-                  </span>
                 </div>
-
-                <h3 className="mt-1.5 text-sm font-bold leading-snug">
-                  {reel.title[lang]}
-                </h3>
-                <p className={`mt-1 text-xs leading-relaxed ${mutedText}`}>
-                  {reel.description[lang]}
-                </p>
-
-                {reel.youtubeId && (
-                  <div className="mt-3">
-                    <button
-                      type="button"
-                      onClick={() => handleWatchYoutube(reel)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-sm shadow-amber-500/20 transition-colors hover:bg-amber-400"
-                    >
-                      <Youtube className="h-3.5 w-3.5" />
-                      <span>{copy.watchVideo}</span>
-                    </button>
-                  </div>
-                )}
               </div>
             );
           })}

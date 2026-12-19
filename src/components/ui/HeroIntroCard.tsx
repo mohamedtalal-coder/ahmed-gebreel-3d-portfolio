@@ -1,4 +1,4 @@
-import { ArrowDown, Youtube } from 'lucide-react';
+import { ArrowDown, Pause, Play } from 'lucide-react';
 import { UI_COPY } from '../../data/i18n';
 import { VOICE_REELS } from '../../data/portfolioData';
 import { useStudioStore } from '../../store/useStudioStore';
@@ -9,9 +9,10 @@ export function HeroIntroCard() {
     theme,
     lang,
     activeSection,
+    activeTrackId,
+    isPlayingAudio,
     setActiveSection,
     setAudioState,
-    openYoutubeModal,
   } = useStudioStore();
 
   if (activeSection !== null) return null;
@@ -19,20 +20,23 @@ export function HeroIntroCard() {
   const isDay = theme === 'day';
   const t = UI_COPY[lang];
   const leadReel = VOICE_REELS[0];
+  const leadPlaying = activeTrackId === leadReel.id && isPlayingAudio;
 
-  const handleWatchRealDemo = () => {
-    if (!leadReel.youtubeId) return;
-    studioAudio.stop();
-    setAudioState(null, false);
-    openYoutubeModal({
-      youtubeId: leadReel.youtubeId,
-      title: leadReel.title[lang],
-    });
+  const handleToggleLeadDemo = () => {
+    if (leadPlaying) {
+      studioAudio.pause();
+      setAudioState(leadReel.id, false);
+    } else {
+      studioAudio.play(leadReel);
+      setAudioState(leadReel.id, true);
+    }
   };
 
   return (
     <section
-      className={`pointer-events-auto fixed inset-x-3 bottom-3 z-20 rounded-2xl border p-3.5 shadow-xl backdrop-blur-xl transition-all duration-500 sm:inset-x-auto sm:bottom-16 sm:start-6 sm:max-w-sm sm:rounded-3xl sm:p-5 ${
+      className={`pointer-events-auto fixed inset-x-3 z-20 rounded-2xl border p-3.5 shadow-xl backdrop-blur-xl transition-all duration-500 sm:inset-x-auto sm:start-6 sm:max-w-sm sm:rounded-3xl sm:p-5 ${
+        activeTrackId ? 'bottom-20 sm:bottom-20' : 'bottom-3 sm:bottom-16'
+      } ${
         isDay
           ? 'border-white/80 bg-white/85 text-slate-900 shadow-slate-900/10'
           : 'border-white/15 bg-slate-950/82 text-slate-100 shadow-black/60'
@@ -58,11 +62,19 @@ export function HeroIntroCard() {
       <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:mt-3.5">
         <button
           type="button"
-          onClick={handleWatchRealDemo}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/25 transition-all hover:bg-amber-400 active:scale-95"
+          onClick={handleToggleLeadDemo}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition-all active:scale-95 ${
+            leadPlaying
+              ? 'bg-red-500 text-white shadow-md shadow-red-500/30'
+              : 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/25 hover:bg-amber-400'
+          }`}
         >
-          <Youtube className="h-4 w-4" />
-          <span>{t.heroWatchVideo}</span>
+          {leadPlaying ? (
+            <Pause className="h-3.5 w-3.5 fill-current" />
+          ) : (
+            <Play className="h-3.5 w-3.5 fill-current" />
+          )}
+          <span>{leadPlaying ? t.heroPauseDemo : t.heroPlayDemo}</span>
         </button>
 
         <button

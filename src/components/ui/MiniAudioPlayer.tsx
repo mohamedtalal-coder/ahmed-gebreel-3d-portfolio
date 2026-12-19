@@ -16,12 +16,14 @@ export function MiniAudioPlayer() {
 
   const [progress, setProgress] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [durationSec, setDurationSec] = useState(0);
 
   useEffect(() => {
-    studioAudio.subscribe(
-      (pct, sec) => {
+    return studioAudio.subscribe(
+      (pct, sec, dur) => {
         setProgress(pct);
         setElapsedSec(sec);
+        setDurationSec(dur);
       },
       () => {
         const currentId = useStudioStore.getState().activeTrackId;
@@ -36,15 +38,25 @@ export function MiniAudioPlayer() {
   if (!track) return null;
 
   const isDay = theme === 'day';
+  const totalDur = durationSec > 0 ? durationSec : track.durationSec;
 
   const handleTogglePlay = () => {
     if (isPlayingAudio) {
-      studioAudio.stop();
+      studioAudio.pause();
       setAudioState(track.id, false);
     } else {
       studioAudio.play(track);
       setAudioState(track.id, true);
     }
+  };
+
+  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const rawPct = clickX / rect.width;
+    // Mirror seek bar direction in Arabic RTL
+    const pct = lang === 'ar' ? 1 - rawPct : rawPct;
+    studioAudio.seek(pct);
   };
 
   const handleDismiss = () => {
@@ -53,12 +65,12 @@ export function MiniAudioPlayer() {
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-4">
+    <div className="pointer-events-none fixed inset-x-0 bottom-3 z-30 flex justify-center px-3 sm:bottom-4 sm:px-4">
       <div
-        className={`pointer-events-auto flex w-full max-w-lg items-center gap-3 rounded-2xl border px-4 py-2.5 shadow-xl backdrop-blur-xl transition-colors ${
+        className={`pointer-events-auto flex w-full max-w-lg items-center gap-3 rounded-2xl border px-3.5 py-2.5 shadow-xl backdrop-blur-xl transition-colors sm:px-4 ${
           isDay
-            ? 'border-white/80 bg-white/90 text-slate-900 shadow-slate-900/10'
-            : 'border-white/15 bg-slate-950/88 text-slate-100 shadow-black/60'
+            ? 'border-white/80 bg-white/92 text-slate-900 shadow-slate-900/10'
+            : 'border-white/15 bg-slate-950/90 text-slate-100 shadow-black/60'
         }`}
       >
         <button
@@ -83,7 +95,10 @@ export function MiniAudioPlayer() {
             <span className="truncate text-xs font-bold">
               {track.title[lang]}
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] opacity-75">
+            <span
+              dir="ltr"
+              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] opacity-75"
+            >
               {isPlayingAudio && (
                 <span className="inline-flex items-center gap-1 font-sans font-bold text-red-500">
                   <Radio className="h-3 w-3 animate-pulse" />
@@ -91,23 +106,33 @@ export function MiniAudioPlayer() {
                 </span>
               )}
               <span>
-                {formatTime(elapsedSec)} / {formatTime(track.durationSec)}
+                {formatTime(elapsedSec)} / {formatTime(totalDur)}
               </span>
             </span>
           </div>
 
-          {/* Progress Bar */}
+          {/* Clickable / Scrubbable Progress Bar */}
           <div
-            className={`mt-1.5 h-1.5 w-full overflow-hidden rounded-full ${
-              isDay ? 'bg-slate-200' : 'bg-white/15'
-            }`}
+            onClick={handleSeek}
+            role="slider"
+            aria-label="Audio progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress * 100)}
+            className="mt-1.5 cursor-pointer py-1"
           >
             <div
-              className={`h-full rounded-full transition-all duration-100 ${
-                isPlayingAudio ? 'bg-red-500' : 'bg-amber-500'
+              className={`h-1.5 w-full overflow-hidden rounded-full ${
+                isDay ? 'bg-slate-200' : 'bg-white/15'
               }`}
-              style={{ width: `${Math.round(progress * 100)}%` }}
-            />
+            >
+              <div
+                className={`h-full rounded-full transition-all duration-100 ${
+                  isPlayingAudio ? 'bg-red-500' : 'bg-amber-500'
+                }`}
+                style={{ width: `${Math.round(progress * 100)}%` }}
+              />
+            </div>
           </div>
         </div>
 

@@ -17,7 +17,6 @@ export function App() {
     theme,
     activeTrackId,
     isPlayingAudio,
-    youtubeModal,
     ambientSoundOn,
   } = useStudioStore();
   const t = UI_COPY[lang];
@@ -82,10 +81,10 @@ export function App() {
     ambientSoundscape.setTheme(theme);
   }, [theme]);
 
-  // Automatically duck ambient sound while Ahmed's voice demos or YouTube videos play
+  // Automatically duck ambient sound while Ahmed's real voice demos play
   useEffect(() => {
-    ambientSoundscape.setDucked(isPlayingAudio || Boolean(youtubeModal));
-  }, [isPlayingAudio, youtubeModal]);
+    ambientSoundscape.setDucked(isPlayingAudio);
+  }, [isPlayingAudio]);
 
   return (
     <main className="relative h-screen w-screen overflow-hidden">
